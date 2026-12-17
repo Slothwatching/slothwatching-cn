@@ -21,6 +21,30 @@ assets/
   favicon.svg / favicon-32.png / apple-touch-icon.png
 ```
 
+## 英文站（www.slothwatching.com）
+
+英文站没有单独的源文件，它由本仓库的中文页面自动生成，所以两个站的结构、演示和以后的改动始终一致。
+
+```
+i18n/
+  build.mjs        生成脚本（只用 Node，没有依赖）
+  en.json          翻译表：中文原文 → 英文
+  en.config.mjs    英文站和中文站不同的地方（邮箱、语言链接、英文排版样式等）
+  en-assets/       英文站专用的图片，文件名相同时替换 assets/ 里的同名文件
+```
+
+```sh
+node i18n/build.mjs            # 生成 dist/en/
+node i18n/build.mjs --extract  # 把还没翻译的中文加进 en.json（值为空，等待填写）
+node i18n/build.mjs --check    # 生成，并且在翻译表有多余条目时报错
+```
+
+改动流程：照常改中文页面；如果新增或改了文字，运行 `--extract`，在 `i18n/en.json` 里补上英文。只要还有中文没翻译，生成就会失败，GitHub Actions 也会在 PR 上报错，所以英文站不会悄悄落后。
+
+发布：英文站托管在 Azure Static Web Apps，由仓库 `vwu996/slothwatchingdotcom` 的 GitHub Actions 拉取本仓库 `main` 分支、运行上面的生成脚本并发布（每天自动一次，也可以手动触发）。中文站仍按下面的方式部署，部署脚本只打包根目录的 `.html` 和 `assets/`，不会带上 `i18n/`。
+
+两个站的导航里互相有语言切换链接，每个页面也带有 `canonical` 和 `hreflang` 标记。新增页面时照着现有页面的 `<head>` 和导航写即可。
+
 ## 本地预览
 
 ```sh

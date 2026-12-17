@@ -1,0 +1,19 @@
+name: English site builds
+# The English site (www.slothwatching.com) is generated from these pages.
+# This check fails when Chinese text has no English translation yet.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-en:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node i18n/build.mjs --check
+      - run: node --check dist/en/assets/cases.js

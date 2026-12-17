@@ -156,6 +156,7 @@ a.tile.shot:hover { text-decoration: none; filter: brightness(1.12); }
   .grid.three { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .nav ul { gap: 4px 16px; }
   .band { padding: 68px 0; }
   .hero { padding: 84px 0 80px; }
   .grid.two, .grid.four, .facts { grid-template-columns: 1fr; }
