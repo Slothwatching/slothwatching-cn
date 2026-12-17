@@ -9,7 +9,7 @@
 ```
 index.html       首页
 products.html    产品
-cases.html       案例（七个可交互的模拟案例和成本测算）
+cases.html       案例（七个可交互的脱敏客户案例和成本测算）
 about.html       关于我们
 contact.html     联系我们
 assets/

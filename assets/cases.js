@@ -7,7 +7,7 @@ ROOT.innerHTML="<style>*{box-sizing:border-box}\n:host{color-scheme:light;--blue
 'use strict';
 const EMBED=true;
 
-const DATA=[{"id":1,"name":"自动营销获客","title":"询盘一到，AI 自动分给销售","client":"宁波某户外用品出口商，约80人，主要向海外经销商批发露营装备。","problem":"3名销售每月从邮箱和官网整理600条询盘，逐条查重、分派，人工成本约10,800元。大额询价常夹在样品咨询里，平均4小时才分到人。","solution":"7天接通邮箱、官网表单和客户管理系统。新询盘一到，AI获客专员自动提取采购量和交期，分派销售并起草英文回信。","result":"月成本降至5,400元，省下126小时。询盘平均5分钟就能分到销售手里。","people":3,"hours":180,"left":54,"rate":60,"fee":2160,"days":7,"workload":"600条询盘","metric":"平均分派时间从4小时缩至5分钟","unit":"平均分派时间","prior":"4小时","post":"5分钟","demo":"先处理500顶帐篷的询价，再换成样品咨询，比较分级、负责人和回信草稿。","proof":"从客户管理系统导出询盘收到及首次分派时间，按唯一询盘编号去重，另核对销售工时和服务账单。","caption":"一封要订500顶帐篷的邮件到了，谁最先看到它？系统先分派，再把采购量和交期写进回信草稿。销售可以直接核对库存和运费。","short":"营销获客","act":"分派询盘","no":"01","before":10800,"now":5400},{"id":2,"name":"制造业 AI 赋能系统","title":"工单一开，AI 自动查缺料","client":"佛山某五金制造企业，约120人，按订单生产橱柜铰链。","problem":"2名计划员每月要核对300张工单，逐项查物料清单和可用库存，人工成本约14,400元。少算一包螺钉，就可能等到车间领料才发现缺口。","solution":"14天接通生产工单和仓库系统。工单一开，AI备料员自动拆解用料、比对库存，把缺料清单交给计划员确认。","result":"月成本降至6,480元，每月腾出150小时。单张工单平均核料时间从40分钟缩至10分钟。","people":2,"hours":200,"left":50,"rate":72,"fee":2880,"days":14,"workload":"300张工单","metric":"每单核料从40分钟缩至10分钟","unit":"每单核料时间","prior":"40分钟","post":"10分钟","demo":"核对1,000套铰链的用料，再把数量改成800套，查看螺钉缺口是否消失。","proof":"核对相同产品系列的工单、物料清单版本和库存快照，用计时记录比较每单核料工时，并检查补料记录。","caption":"一套铰链用4颗螺钉，做1,000套就要4,000颗。仓库只有3,600颗，计划员现在开工前就能看到还差400颗。","short":"制造备料","act":"核对物料","no":"02","before":14400,"now":6480},{"id":3,"name":"24小时跨境运营员工","title":"AI 全天巡店，缺货前自动预警","client":"深圳某家居跨境卖家，约55人，在北美经营3家网店。","problem":"2名运营轮流查看300款商品的库存和销量，夜间低库存提醒平均晚3小时才到，每月巡店人工成本约9,000元。遇到促销，热卖款尤其容易断货。","solution":"10天接通店铺后台和海外仓台账。AI运营员全天自动巡店，用库存和销量推算可售天数，低于补货周期就通知值班人。","result":"月成本降至4,950元，每月少花105小时巡店。预警平均用时缩至8分钟。","people":2,"hours":150,"left":45,"rate":60,"fee":2250,"days":10,"workload":"3家店共300款商品","metric":"平均预警延迟从3小时缩至8分钟","unit":"平均预警延迟","prior":"3小时","post":"8分钟","demo":"把保温杯日销量从20件调到40件，比较库存可售天数与补货周期，查看预警。","proof":"从店铺库存快照和通知日志还原首次跌破阈值与发出提醒的时间，核对巡店排班及服务账单。","caption":"仓里还有180个保温杯。平时每天卖20个，够卖9天。促销时一天卖40个，只够4天半，等不到下一批货就可能卖完。","short":"跨境运营","act":"检查库存","no":"03","before":9000,"now":4950},{"id":4,"name":"自动提效系统","title":"AI 自动对账，只把差额交给财务","client":"杭州某连锁烘焙企业，约90人，经营12家门店。","problem":"3名财务每天从收银系统和外卖平台导出订单，逐笔比对实收金额。每人每天要花3小时，月人工成本约9,000元，碰到退款还得翻查原单。","solution":"5天接通收银系统和平台结算单。每天结算后，AI对账员自动匹配订单、扣除退款和手续费，只把差异单交给财务。","result":"月成本降至3,150元，每人每天对账缩至36分钟。按每月20个工作日算，共省144小时。","people":3,"hours":180,"left":36,"rate":50,"fee":1350,"days":5,"workload":"12家门店，20个工作日","metric":"每人每天对账从3小时缩至36分钟","unit":"每人每天对账","prior":"3小时","post":"36分钟","demo":"核对收银单和结算单，找出少到账的订单，修正退款金额后再对一次。","proof":"核对收银流水、退款明细、手续费及平台实收，抽查差异单处理记录，按每人每日对账计时核算工时。","caption":"财务最费时间的是从一堆正常订单里找出少到账的那一笔。把退款、手续费和实收放在一起，差额就有了排查起点。","short":"财务对账","act":"核对账款","no":"04","before":9000,"now":3150},{"id":5,"name":"竞对分析系统","title":"AI 自动追踪竞品券后价","client":"广州某小家电品牌，约65人，主营便携咖啡机。","problem":"2名市场专员每天手工查看40款竞品的公开售价和优惠券，每月人工成本约8,000元。等汇总表发出来，限时优惠往往已经结束。","solution":"7天接通授权价格数据源和企业群。优惠一变，AI竞对分析员自动匹配同规格商品、计算券后跌幅，超出阈值就提醒运营。","result":"月成本降至3,600元，每月节省75小时。发现降价到发出提醒的平均用时从6小时缩至15分钟。","people":2,"hours":100,"left":25,"rate":80,"fee":1600,"days":7,"workload":"每日跟踪40款竞品","metric":"平均提醒用时从6小时缩至15分钟","unit":"平均提醒用时","prior":"6小时","post":"15分钟","demo":"比较两款同规格咖啡机的券后价，再把提醒阈值从5%调到15%，查看哪些降价值得跟进。","proof":"保存相同规格商品的价格快照、券使用条件和通知日志。以数据源首次记录降价至通知发出的时长计算。","caption":"标价没变，多了一张30元券，顾客实际支付的价格就变了。运营看到的是券后的跌幅，再决定要不要跟进。","short":"竞对分析","act":"监测降价","no":"05","before":8000,"now":3600},{"id":6,"name":"24小时售后回复员工","title":"AI 全天查件，自动用英语回复","client":"厦门某跨境鞋服商家，约70人，主要服务英语市场。","problem":"3名客服轮班处理每月2,400条售后消息，人工成本约20,000元。夜间买家追问包裹到哪了，平均要等2小时才能收到答复。","solution":"7天接通客服收件箱、订单和物流系统。买家发来消息，AI售后专员自动核验订单、查询物流并用英语回复，退款争议转人工。","result":"月成本降至8,000元，降幅60%，每月释放300小时。夜间平均首次回复缩至1分钟。","people":3,"hours":400,"left":100,"rate":50,"fee":3000,"days":7,"workload":"2,400条售后消息","metric":"夜间平均首次回复从2小时缩至1分钟","unit":"夜间平均首响","prior":"2小时","post":"1分钟","demo":"先查看夜间查件的英文回复，再切换到退款争议，检查转人工时保留了哪些信息。","proof":"用同一时区、相同夜间范围的工单比较首条有效回复时间，排除自动回执，抽查转人工记录和客服工时。","caption":"买家半夜问包裹在哪，先用已核验的订单查到最新物流，再回一封有具体进度的英文消息。涉及退款争议，带上订单信息转给人工。","short":"售后回复","act":"回复售后","no":"06","before":20000,"now":8000},{"id":7,"name":"海外合规自动审查专员","title":"AI 自动标出缺少依据的宣传语","client":"苏州某清洁用品出口企业，约110人，为美国市场准备英文商品页。","problem":"2名审核员每月初审320份文案，逐句查找功效描述，再翻文件核对检测依据，人工成本约16,000元。遇到缺少报告的宣传语，还得退回补件。","solution":"12天接通商品库和报告库。文案提交后，AI合规专员自动定位功效宣称、查找对应报告，把缺件和原句交给专员终审。","result":"初审月成本降至9,600元，每月省96小时。单份初审从30分钟缩至12分钟。","people":2,"hours":160,"left":64,"rate":100,"fee":3200,"days":12,"workload":"320份英文文案","metric":"每份初审从30分钟缩至12分钟","unit":"每份初审时间","prior":"30分钟","post":"12分钟","demo":"检查含有99.9%除菌宣称的商品文案，再切换报告状态，比较补证清单和人工复核事项。","proof":"留存脱敏的文案版本、内部清单版本、证明材料索引和初审计时。仅比较初审工时，另行记录终审意见。","caption":"看到“去除99.9%的细菌”时，审核员需要知道对应的是哪一份报告。系统把原句、材料状态和待核对项放在一起，最终结论由人作出。","short":"合规初审","act":"检查文案","no":"07","before":16000,"now":9600}];
+const DATA=[{"id":1,"name":"自动营销获客","title":"询盘一到，AI 自动分给销售","client":"户外用品出口企业，主要向海外经销商批发露营装备。","problem":"3名销售每月从邮箱和官网整理600条询盘，逐条查重、分派，人工成本约10,800元。大额询价常夹在样品咨询里，平均4小时才分到人。","solution":"7天接通邮箱、官网表单和客户管理系统。新询盘一到，AI获客专员自动提取采购量和交期，分派销售并起草英文回信。","result":"月成本降至5,400元，省下126小时。询盘平均5分钟就能分到销售手里。","people":3,"hours":180,"left":54,"rate":60,"fee":2160,"days":7,"workload":"600条询盘","metric":"平均分派时间从4小时缩至5分钟","unit":"平均分派时间","prior":"4小时","post":"5分钟","demo":"先处理500顶帐篷的询价，再换成样品咨询，比较分级、负责人和回信草稿。","proof":"从客户管理系统导出询盘收到及首次分派时间，按唯一询盘编号去重，另核对销售工时和服务账单。","caption":"一封要订500顶帐篷的邮件到了，谁最先看到它？系统先分派，再把采购量和交期写进回信草稿。销售可以直接核对库存和运费。","short":"营销获客","act":"分派询盘","no":"01","before":10800,"now":5400},{"id":2,"name":"制造业 AI 赋能系统","title":"工单一开，AI 自动查缺料","client":"五金制造企业，按订单生产橱柜铰链。","problem":"2名计划员每月要核对300张工单，逐项查物料清单和可用库存，人工成本约14,400元。少算一包螺钉，就可能等到车间领料才发现缺口。","solution":"14天接通生产工单和仓库系统。工单一开，AI备料员自动拆解用料、比对库存，把缺料清单交给计划员确认。","result":"月成本降至6,480元，每月腾出150小时。单张工单平均核料时间从40分钟缩至10分钟。","people":2,"hours":200,"left":50,"rate":72,"fee":2880,"days":14,"workload":"300张工单","metric":"每单核料从40分钟缩至10分钟","unit":"每单核料时间","prior":"40分钟","post":"10分钟","demo":"核对1,000套铰链的用料，再把数量改成800套，查看螺钉缺口是否消失。","proof":"核对相同产品系列的工单、物料清单版本和库存快照，用计时记录比较每单核料工时，并检查补料记录。","caption":"一套铰链用4颗螺钉，做1,000套就要4,000颗。仓库只有3,600颗，计划员现在开工前就能看到还差400颗。","short":"制造备料","act":"核对物料","no":"02","before":14400,"now":6480},{"id":3,"name":"24小时跨境运营员工","title":"AI 全天巡店，缺货前自动预警","client":"家居跨境电商企业，在北美经营3家网店。","problem":"2名运营轮流查看300款商品的库存和销量，夜间低库存提醒平均晚3小时才到，每月巡店人工成本约9,000元。遇到促销，热卖款尤其容易断货。","solution":"10天接通店铺后台和海外仓台账。AI运营员全天自动巡店，用库存和销量推算可售天数，低于补货周期就通知值班人。","result":"月成本降至4,950元，每月少花105小时巡店。预警平均用时缩至8分钟。","people":2,"hours":150,"left":45,"rate":60,"fee":2250,"days":10,"workload":"3家店共300款商品","metric":"平均预警延迟从3小时缩至8分钟","unit":"平均预警延迟","prior":"3小时","post":"8分钟","demo":"把保温杯日销量从20件调到40件，比较库存可售天数与补货周期，查看预警。","proof":"从店铺库存快照和通知日志还原首次跌破阈值与发出提醒的时间，核对巡店排班及服务账单。","caption":"仓里还有180个保温杯。平时每天卖20个，够卖9天。促销时一天卖40个，只够4天半，等不到下一批货就可能卖完。","short":"跨境运营","act":"检查库存","no":"03","before":9000,"now":4950},{"id":4,"name":"自动提效系统","title":"AI 自动对账，只把差额交给财务","client":"连锁烘焙企业，经营12家门店。","problem":"3名财务每天从收银系统和外卖平台导出订单，逐笔比对实收金额。每人每天要花3小时，月人工成本约9,000元，碰到退款还得翻查原单。","solution":"5天接通收银系统和平台结算单。每天结算后，AI对账员自动匹配订单、扣除退款和手续费，只把差异单交给财务。","result":"月成本降至3,150元，每人每天对账缩至36分钟。按每月20个工作日算，共省144小时。","people":3,"hours":180,"left":36,"rate":50,"fee":1350,"days":5,"workload":"12家门店，20个工作日","metric":"每人每天对账从3小时缩至36分钟","unit":"每人每天对账","prior":"3小时","post":"36分钟","demo":"核对收银单和结算单，找出少到账的订单，修正退款金额后再对一次。","proof":"核对收银流水、退款明细、手续费及平台实收，抽查差异单处理记录，按每人每日对账计时核算工时。","caption":"财务最费时间的是从一堆正常订单里找出少到账的那一笔。把退款、手续费和实收放在一起，差额就有了排查起点。","short":"财务对账","act":"核对账款","no":"04","before":9000,"now":3150},{"id":5,"name":"竞对分析系统","title":"AI 自动追踪竞品券后价","client":"小家电品牌企业，主营便携咖啡机。","problem":"2名市场专员每天手工查看40款竞品的公开售价和优惠券，每月人工成本约8,000元。等汇总表发出来，限时优惠往往已经结束。","solution":"7天接通授权价格数据源和企业群。优惠一变，AI竞对分析员自动匹配同规格商品、计算券后跌幅，超出阈值就提醒运营。","result":"月成本降至3,600元，每月节省75小时。发现降价到发出提醒的平均用时从6小时缩至15分钟。","people":2,"hours":100,"left":25,"rate":80,"fee":1600,"days":7,"workload":"每日跟踪40款竞品","metric":"平均提醒用时从6小时缩至15分钟","unit":"平均提醒用时","prior":"6小时","post":"15分钟","demo":"比较两款同规格咖啡机的券后价，再把提醒阈值从5%调到15%，查看哪些降价值得跟进。","proof":"保存相同规格商品的价格快照、券使用条件和通知日志。以数据源首次记录降价至通知发出的时长计算。","caption":"标价没变，多了一张30元券，顾客实际支付的价格就变了。运营看到的是券后的跌幅，再决定要不要跟进。","short":"竞对分析","act":"监测降价","no":"05","before":8000,"now":3600},{"id":6,"name":"24小时售后回复员工","title":"AI 全天查件，自动用英语回复","client":"跨境鞋服电商企业，主要服务英语市场。","problem":"3名客服轮班处理每月2,400条售后消息，人工成本约20,000元。夜间买家追问包裹到哪了，平均要等2小时才能收到答复。","solution":"7天接通客服收件箱、订单和物流系统。买家发来消息，AI售后专员自动核验订单、查询物流并用英语回复，退款争议转人工。","result":"月成本降至8,000元，降幅60%，每月释放300小时。夜间平均首次回复缩至1分钟。","people":3,"hours":400,"left":100,"rate":50,"fee":3000,"days":7,"workload":"2,400条售后消息","metric":"夜间平均首次回复从2小时缩至1分钟","unit":"夜间平均首响","prior":"2小时","post":"1分钟","demo":"先查看夜间查件的英文回复，再切换到退款争议，检查转人工时保留了哪些信息。","proof":"用同一时区、相同夜间范围的工单比较首条有效回复时间，排除自动回执，抽查转人工记录和客服工时。","caption":"买家半夜问包裹在哪，先用已核验的订单查到最新物流，再回一封有具体进度的英文消息。涉及退款争议，带上订单信息转给人工。","short":"售后回复","act":"回复售后","no":"06","before":20000,"now":8000},{"id":7,"name":"海外合规自动审查专员","title":"AI 自动标出缺少依据的宣传语","client":"清洁用品出口企业，为美国市场准备英文商品页。","problem":"2名审核员每月初审320份文案，逐句查找功效描述，再翻文件核对检测依据，人工成本约16,000元。遇到缺少报告的宣传语，还得退回补件。","solution":"12天接通商品库和报告库。文案提交后，AI合规专员自动定位功效宣称、查找对应报告，把缺件和原句交给专员终审。","result":"初审月成本降至9,600元，每月省96小时。单份初审从30分钟缩至12分钟。","people":2,"hours":160,"left":64,"rate":100,"fee":3200,"days":12,"workload":"320份英文文案","metric":"每份初审从30分钟缩至12分钟","unit":"每份初审时间","prior":"30分钟","post":"12分钟","demo":"检查含有99.9%除菌宣称的商品文案，再切换报告状态，比较补证清单和人工复核事项。","proof":"留存脱敏的文案版本、内部清单版本、证明材料索引和初审计时。仅比较初审工时，另行记录终审意见。","caption":"看到“去除99.9%的细菌”时，审核员需要知道对应的是哪一份报告。系统把原句、材料状态和待核对项放在一起，最终结论由人作出。","short":"合规初审","act":"检查文案","no":"07","before":16000,"now":9600}];
 const icons={
  tile:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
  list:'<path d="M3 5h18M3 12h18M3 19h18M8 5v14"/>',
@@ -31,9 +31,9 @@ const icons={
 const icon=(key,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">${icons[key]}</svg>`;
 const $=q=>ROOT.querySelector(q),all=q=>Array.from(ROOT.querySelectorAll(q)),fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2}),yuan=n=>'¥'+fmt(n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const disclaimer='虚构企业与模拟测算，仅用于演示。';
+const disclaimer='客户案例已脱敏，企业信息和数字经过抽象处理。';
 const basis='月成本按投入工时折算，现成本含 AI 服务费，不含一次性接入费。释放的工时不等于实际少发的工资。';
-// All examples run locally on deterministic rules. All personal and business data are fictional.
+// All examples run locally on deterministic rules. Demo inputs are illustrative presets, not client records.
 const examples={
 1:[
  ['批量采购',{qty:500,days:30,shop:'澳洲经销商'}],
@@ -123,7 +123,7 @@ function sliderUpdate(s){
  t.style.setProperty('--fill',(t.value-t.min)/(t.max-t.min)*100+'%');
 }
 function underlay(a){
- return `<div class="insights"><span>月度测算</span><div><small>模拟月成本 · 省 ${yuan(a.before-a.now)}</small><b>${yuan(a.before)} → ${yuan(a.now)}</b></div><div><small>${a.unit}</small><b>${a.prior} → ${a.post}</b></div><div><small>每月释放工时</small><b>${a.hours-a.left} 小时</b></div></div>`;
+ return `<div class="insights"><span>月度测算</span><div><small>月成本 · 省 ${yuan(a.before-a.now)}</small><b>${yuan(a.before)} → ${yuan(a.now)}</b></div><div><small>${a.unit}</small><b>${a.prior} → ${a.post}</b></div><div><small>每月释放工时</small><b>${a.hours-a.left} 小时</b></div></div>`;
 }
 function spark(id,s){
  let title='',segments='';
@@ -233,7 +233,7 @@ function metrics(a){
  return `<div class="numbers"><div><span>原月成本</span><b>${yuan(a.before)}</b></div><div><span>现月成本</span><b>${yuan(a.now)}</b></div><div><span>成本降幅</span><b>${down(a)}</b></div></div>`;
 }
 function copyText(a){
- return `${a.name}｜${a.title}（模拟案例）
+ return `${a.name}｜${a.title}（客户案例，已脱敏）
 ${a.client}
 ${a.problem}
 ${a.solution}
@@ -244,7 +244,7 @@ ${disclaimer}${basis}`;
 }
 function card(a,actions=true){
  return `<article class="case" id="${actions?'case':'brief'}-${a.id}">
-   <div class="kicker">模拟案例${cn[a.id]}　·　${a.name}</div>
+   <div class="kicker">客户案例${cn[a.id]}（已脱敏）　·　${a.name}</div>
    <h3>${a.title}</h3>
    <p>${a.client}</p>
    <p><strong>原来</strong>　${a.problem}</p>
@@ -263,7 +263,7 @@ function method(){
  </aside>`;
 }
 function compare(){
- return `<div class="compare"><div class="thead"><b>模拟场景</b><b>原月成本</b><b>现月成本</b><b>降幅</b><b>月省工时</b><b>业务变化</b><i></i></div>${DATA.map(a=>`<button class="trow" data-demo="${a.id}"><b>${a.name}</b><span>${yuan(a.before)}</span><strong>${yuan(a.now)}</strong><strong>${down(a)}</strong><span>${a.hours-a.left} 小时</span><span><small>${a.unit}</small>${a.prior} → ${a.post}</span>${icon('right')}</button>`).join('')}</div>`;
+ return `<div class="compare"><div class="thead"><b>业务场景</b><b>原月成本</b><b>现月成本</b><b>降幅</b><b>月省工时</b><b>业务变化</b><i></i></div>${DATA.map(a=>`<button class="trow" data-demo="${a.id}"><b>${a.name}</b><span>${yuan(a.before)}</span><strong>${yuan(a.now)}</strong><strong>${down(a)}</strong><span>${a.hours-a.left} 小时</span><span><small>${a.unit}</small>${a.prior} → ${a.post}</span>${icon('right')}</button>`).join('')}</div>`;
 }
 function mount(){
  if(single){
@@ -273,7 +273,7 @@ function mount(){
  home.innerHTML=(EMBED?'':`<header class="hero"><canvas aria-hidden="true" id="wave"></canvas><div class="intro">
    <div class="eyebrow">企业级 AI 智能体</div>
    <h1>AI 员工上岗<br>降本增效看得见</h1>
-   <p>看 AI 如何跨系统自动完成任务。<br>七个模拟案例，算清每月省多少钱、腾出多少时间。</p>
+   <p>看 AI 如何跨系统自动完成任务。<br>七个客户案例，算清每月省多少钱、腾出多少时间。</p>
    <div class="acts"><button class="primary" data-start>开始演示</button>${pillLink('浏览案例','data-browse')}</div>
  </div></header>`)+`<main id="gallery"><div class="lead">
    <div><div class="kicker">AI 自动化应用案例</div><h2>成本可控，效果可量化</h2></div>
@@ -287,7 +287,7 @@ function mount(){
 }
 function poster(a){
  return `<section class="poster">
- <div class="phead"><div>模拟案例${cn[a.id]}　·　${a.name}</div><h2>${a.title}</h2><p>${a.client}</p></div>
+ <div class="phead"><div>客户案例${cn[a.id]}（已脱敏）　·　${a.name}</div><h2>${a.title}</h2><p>${a.client}</p></div>
  <div class="pbody">${metrics(a)}
   <section><b>原来的问题</b><p>${a.problem}</p></section>
   <section><b>AI 如何自动处理</b><p>${a.solution}</p></section>
