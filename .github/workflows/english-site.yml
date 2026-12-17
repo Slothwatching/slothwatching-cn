@@ -1,19 +1,42 @@
-name: English site builds
-# The English site (www.slothwatching.com) is generated from these pages.
-# This check fails when Chinese text has no English translation yet.
+name: English site
+# The English site (www.slothwatching.com) is generated from the pages in this
+# repository. Pull requests are built as a check: the build fails when Chinese
+# text has no English translation yet. Pushes to main are also published to
+# Azure Static Web Apps.
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: english-site-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  build-en:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node i18n/build.mjs --check
-      - run: node --check dist/en/assets/cases.js
+      - run: scripts/assemble-en.sh
+      - name: Check for the deployment token
+        id: token
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo "present=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::AZURE_STATIC_WEB_APPS_API_TOKEN is not set, so the English site was built but not published."; fi
+      - name: Publish to Azure Static Web Apps
+        if: steps.token.outputs.present == 'true'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: dist/azure
+          api_location: ''
+          output_location: ''
+          skip_app_build: true

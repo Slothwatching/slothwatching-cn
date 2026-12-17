@@ -1,0 +1,22 @@
+{
+  "routes": [
+    { "route": "/products/", "redirect": "/products.html", "statusCode": 301 },
+    { "route": "/process/", "redirect": "/products.html", "statusCode": 301 },
+    { "route": "/about/", "redirect": "/about.html", "statusCode": 301 },
+    { "route": "/contact/", "redirect": "/contact.html", "statusCode": 301 },
+    { "route": "/privacy/", "redirect": "/", "statusCode": 301 },
+    { "route": "/sitemap-index.xml", "redirect": "/sitemap.xml", "statusCode": 301 }
+  ],
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/404.html",
+      "statusCode": 404
+    }
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+  }
+}
