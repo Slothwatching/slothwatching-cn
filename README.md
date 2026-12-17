@@ -30,7 +30,7 @@ i18n/
   build.mjs        生成脚本（只用 Node，没有依赖）
   en.json          翻译表：中文原文 → 英文
   en.config.mjs    英文站和中文站不同的地方（邮箱、语言链接、英文排版样式等）
-  en-assets/       英文站专用的图片，文件名相同时替换 assets/ 里的同名文件
+  en-assets/       英文站专用的文件：英文界面截图（替换 assets/ 里的同名文件）和自托管的英文字体
   azure/           只在英文站（Azure）上用的文件
 ```
 

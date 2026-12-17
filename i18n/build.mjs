@@ -139,11 +139,11 @@ for (const file of sourceFiles()) {
   fs.writeFileSync(to, text);
 }
 
-// Files in i18n/en-assets/ replace the asset of the same name (for example screenshots of an English interface).
+// Files in i18n/en-assets/ are added to the English assets, replacing an asset of the same name
+// (for example screenshots of an English interface, or fonts only the English site uses).
 const overrides = path.join(ROOT, 'i18n', 'en-assets');
 if (fs.existsSync(overrides)) {
   for (const f of fs.readdirSync(overrides)) {
-    if (!fs.existsSync(path.join(ROOT, 'assets', f))) errors.push(`i18n/en-assets/${f} replaces nothing in assets/`);
     fs.copyFileSync(path.join(overrides, f), path.join(OUT, 'assets', f));
   }
 }

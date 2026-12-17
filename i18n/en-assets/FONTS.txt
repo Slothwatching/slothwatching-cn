@@ -1,0 +1,8 @@
+Fonts used on the English site, served from this site (no outside font hosts).
+
+newsreader.woff2  Newsreader, variable (optical size and weight), Latin subset.
+                  Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
+dm-sans.woff2     DM Sans, variable (weight), Latin subset.
+                  Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
