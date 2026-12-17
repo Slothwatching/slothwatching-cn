@@ -31,6 +31,7 @@ i18n/
   en.json          翻译表：中文原文 → 英文
   en.config.mjs    英文站和中文站不同的地方（邮箱、语言链接、英文排版样式等）
   en-assets/       英文站专用的图片，文件名相同时替换 assets/ 里的同名文件
+  azure/           只在英文站（Azure）上用的文件
 ```
 
 ```sh
@@ -41,7 +42,9 @@ node i18n/build.mjs --check    # 生成，并且在翻译表有多余条目时�
 
 改动流程：照常改中文页面；如果新增或改了文字，运行 `--extract`，在 `i18n/en.json` 里补上英文。只要还有中文没翻译，生成就会失败，GitHub Actions 也会在 PR 上报错，所以英文站不会悄悄落后。
 
-发布：英文站托管在 Azure Static Web Apps，由仓库 `vwu996/slothwatchingdotcom` 的 GitHub Actions 拉取本仓库 `main` 分支、运行上面的生成脚本并发布（每天自动一次，也可以手动触发）。中文站仍按下面的方式部署，部署脚本只打包根目录的 `.html` 和 `assets/`，不会带上 `i18n/`。
+发布：英文站托管在 Azure Static Web Apps。每次 `main` 分支有新提交，GitHub Actions（`.github/workflows/english-site.yml`）会运行 `scripts/assemble-en.sh` 生成 `dist/azure/` 并发布，也可以在 Actions 页面手动触发。发布需要仓库密钥 `AZURE_STATIC_WEB_APPS_API_TOKEN`（Azure 门户里该 Static Web App 的「管理部署令牌」），没有这个密钥时只生成、不发布。`i18n/azure/` 里是 Azure 专用的文件：旧网址跳转和安全响应头（`staticwebapp.config.json`）、404 页面、robots.txt。
+
+中文站仍按下面的方式部署，部署脚本只打包根目录的 `.html` 和 `assets/`，不会带上 `i18n/`。注意两个站的发布时机不同：英文站在合并到 `main` 后自动发布，中文站要手动运行部署脚本。
 
 两个站的导航里互相有语言切换链接，每个页面也带有 `canonical` 和 `hreflang` 标记。新增页面时照着现有页面的 `<head>` 和导航写即可。
 
