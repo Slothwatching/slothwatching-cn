@@ -17,6 +17,7 @@ assets/
   cases.js       案例页的卡片、交互演示和成本测算（样式用 Shadow DOM 隔离，纯本地运行）
   logo-white.svg 导航栏 logo
   acetoon-*.jpg  案例页里 ACETOON 三个版本的页面截图
+  zhangqiu-*.jpg / shop-*.jpg  案例页里涨球Go 和商铺小程序的截图（已模糊个人信息）
   favicon.svg / favicon-32.png / apple-touch-icon.png
 ```
 
