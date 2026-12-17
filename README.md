@@ -27,7 +27,30 @@ python3 -m http.server 8000
 
 ## 部署
 
-把仓库里的文件原样放到 Web 服务器的站点根目录即可（线上用的是 Nginx）。文件覆盖后立即生效，不需要重启服务。
+线上是 Nginx 直接提供静态文件，文件覆盖后立即生效，不需要重启服务。
+
+部署不走 SSH，而是用腾讯云自动化助手（TAT）远程执行，由 `scripts/deploy.sh` 完成：把某个提交里的站点文件（所有 `.html` 加 `assets/`）打成 zip，分片传到服务器，解压到站点根目录并设好权限，然后在服务器上和本机各检查一遍。
+
+准备：
+
+```sh
+pip install tccli
+export TENCENTCLOUD_SECRET_ID=...      # 腾讯云 API 密钥，不要写进仓库
+export TENCENTCLOUD_SECRET_KEY=...
+export SLOTH_INSTANCE_ID=lhins-...     # 轻量服务器实例 ID
+export SLOTH_SERVER_IP=...             # 可选，本机核对时直连服务器
+```
+
+使用：
+
+```sh
+scripts/deploy.sh check          # 只读检查：列出线上文件，请求各页面
+scripts/deploy.sh deploy         # 部署 HEAD（也可以指定提交或分支）
+scripts/deploy.sh verify         # 只核对线上内容是否与 HEAD 一致
+scripts/deploy.sh build          # 只在本地打包并打印清单，不联网
+```
+
+部署只覆盖和新增文件，不会删除服务器上已有的其他文件。
 
 ## 许可
 
