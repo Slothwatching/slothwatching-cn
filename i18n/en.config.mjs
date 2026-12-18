@@ -3,6 +3,13 @@
 // in one of these places, the patch needs a look too.
 const html = /\.html$/;
 
+// 备案期间的开关。首次备案审核期间 slothwatching.cn 不能通过域名访问，所以这段时间
+// 中文页面原样发布在 www.slothwatching.com/zh/，英文站的「China site」也指向那里。
+// 备案通过、slothwatching.cn 恢复访问后，把它改成 false 并合并到 main：
+// 「China site」重新指向 www.slothwatching.cn，/zh/ 下的网址也会跳转过去。
+export const cnMirror = true;
+const CN_SITE = cnMirror ? '/zh/' : 'https://www.slothwatching.cn/';
+
 // Typography of the English site: a serif close to the logo's wordmark for headings and a
 // soft sans for text. The fonts are in i18n/en-assets/ and are served from the site itself.
 const SERIF = "'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif";
@@ -35,7 +42,7 @@ export default {
       // 中文站的「国际站」链接，在英文站上换成指向中文站的「China site」。
       name: 'language link', stage: 'before', match: html,
       find: /<a class="lang" href="https:\/\/www\.slothwatching\.com\/([^"]*)" hreflang="en">国际站<\/a>/,
-      replace: '<a class="lang" href="https://www.slothwatching.cn/$1" hreflang="zh-CN">China site</a>',
+      replace: `<a class="lang" href="${CN_SITE}$1" hreflang="zh-CN">China site</a>`,
     },
     {
       name: 'contact email', stage: 'after', files: ['contact.html'],
