@@ -32,6 +32,7 @@ i18n/
   en.config.mjs    英文站和中文站不同的地方（邮箱、语言链接、英文排版样式等）
   en-assets/       英文站专用的文件：英文界面截图（替换 assets/ 里的同名文件）和自托管的英文字体
   azure/           只在英文站（Azure）上用的文件
+  azure-zh/        只在 www.slothwatching.net（备案期间的境外中文版）上用的文件
 ```
 
 ```sh
@@ -44,11 +45,11 @@ node i18n/build.mjs --check    # 生成，并且在翻译表有多余条目时�
 
 发布：英文站托管在 Azure Static Web Apps。每次 `main` 分支有新提交，GitHub Actions（`.github/workflows/english-site.yml`）会运行 `scripts/assemble-en.sh` 生成 `dist/azure/` 并发布，也可以在 Actions 页面手动触发。发布需要仓库密钥 `AZURE_STATIC_WEB_APPS_API_TOKEN`（Azure 门户里该 Static Web App 的「管理部署令牌」），没有这个密钥时只生成、不发布。`i18n/azure/` 里是 Azure 专用的文件：旧网址跳转和安全响应头（`staticwebapp.config.json`）、404 页面、robots.txt。
 
-### 备案期间的境外中文版（www.slothwatching.com/zh/）
+### 备案期间的境外中文版（www.slothwatching.net）
 
-slothwatching.cn 首次备案审核期间不能通过域名访问。这段时间中文页面会原样发布在 <https://www.slothwatching.com/zh/>（同一个免费的 Azure Static Web App，和英文站一起随 `main` 自动发布），英文站的「China site」也指向那里。slothwatching.cn 的域名解析不要指向 Azure。
+slothwatching.cn 首次备案审核期间不能通过域名访问。这段时间由 <https://www.slothwatching.net> 顶替：它是 Azure 上另一个免费的 Static Web App，内容就是本仓库的中文页面，原样发布，和英文站在同一次 GitHub Actions 运行里随 `main` 自动发布（`scripts/assemble-en.sh` 生成 `dist/azure-zh/`）。发布需要仓库密钥 `AZURE_STATIC_WEB_APPS_API_TOKEN_ZH`（这个 Static Web App 的部署令牌），没有时只生成、不发布。英文站的「China site」这段时间也指向 www.slothwatching.net。slothwatching.cn 的域名解析不要指向 Azure。
 
-开关是 `i18n/en.config.mjs` 里的 `cnMirror`。备案通过、slothwatching.cn 恢复访问后，把它改成 `false` 并合并：「China site」重新指向 www.slothwatching.cn，`/zh/` 下的网址会跳转到 www.slothwatching.cn。
+开关是 `i18n/en.config.mjs` 里的 `cnMirror`。备案通过、slothwatching.cn 恢复访问后，把它改成 `false` 并合并：「China site」重新指向 www.slothwatching.cn，www.slothwatching.net 上的每个网址都跳转到 www.slothwatching.cn 的对应页面。
 
 中文站仍按下面的方式部署，部署脚本只打包根目录的 `.html` 和 `assets/`，不会带上 `i18n/`。注意两个站的发布时机不同：英文站在合并到 `main` 后自动发布，中文站要手动运行部署脚本。
 

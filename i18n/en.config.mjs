@@ -4,11 +4,12 @@
 const html = /\.html$/;
 
 // 备案期间的开关。首次备案审核期间 slothwatching.cn 不能通过域名访问，所以这段时间
-// 中文页面原样发布在 www.slothwatching.com/zh/，英文站的「China site」也指向那里。
+// 中文页面原样发布在 www.slothwatching.net（Azure 上另一个免费的 Static Web App），
+// 英文站的「China site」也指向那里。
 // 备案通过、slothwatching.cn 恢复访问后，把它改成 false 并合并到 main：
-// 「China site」重新指向 www.slothwatching.cn，/zh/ 下的网址也会跳转过去。
+// 「China site」重新指向 www.slothwatching.cn，www.slothwatching.net 上的网址也会跳转过去。
 export const cnMirror = true;
-const CN_SITE = cnMirror ? '/zh/' : 'https://www.slothwatching.cn/';
+const CN_SITE = cnMirror ? 'https://www.slothwatching.net/' : 'https://www.slothwatching.cn/';
 
 // Typography of the English site: a serif close to the logo's wordmark for headings and a
 // soft sans for text. The fonts are in i18n/en-assets/ and are served from the site itself.
