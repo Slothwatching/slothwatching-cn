@@ -56,6 +56,30 @@ build() {
   git archive --format=zip -o "$WORK/site.zip" "$ref" -- $(cat "$WORK/files")
   mkdir "$WORK/tree"
   unzip -q "$WORK/site.zip" -d "$WORK/tree"
+  # 备案期间（i18n/en.config.mjs 里的 cnMirror 为 true）中文站不显示「国际站」链接：
+  # 从页面里去掉导航里的那一项，再重新打包。开关关掉后页面原样部署。
+  if git show "$ref:i18n/en.config.mjs" 2>/dev/null | grep -q '^export const cnMirror = true;'; then
+    python3 - "$WORK/tree" "$WORK/site.zip" "$WORK/files" <<'PY'
+import os, re, sys, zipfile
+tree, out, files = sys.argv[1:4]
+names = open(files, encoding="utf8").read().split()
+link = re.compile(r'[ \t]*<li><a class="lang"[^>]*>国际站</a></li>\n')
+for name in names:
+    if not name.endswith(".html"):
+        continue
+    path = os.path.join(tree, name)
+    text = open(path, encoding="utf8").read()
+    text, n = link.subn("", text)
+    if n != 1:
+        sys.exit(f"错误：{name} 里应当正好有一个「国际站」链接，找到 {n} 个")
+    open(path, "w", encoding="utf8", newline="").write(text)
+os.remove(out)
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    for name in names:
+        z.write(os.path.join(tree, name), name)
+PY
+    echo "备案期间：已从页面里去掉「国际站」链接" >&2
+  fi
   (cd "$WORK/tree" && sha256sum $(cat "$WORK/files")) > "$WORK/manifest"
 }
 

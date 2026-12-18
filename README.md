@@ -49,7 +49,9 @@ node i18n/build.mjs --check    # 生成，并且在翻译表有多余条目时�
 
 slothwatching.cn 首次备案审核期间不能通过域名访问。这段时间由 <https://www.slothwatching.net> 顶替：它是 Azure 上另一个免费的 Static Web App，内容就是本仓库的中文页面，原样发布，和英文站在同一次 GitHub Actions 运行里随 `main` 自动发布（`scripts/assemble-en.sh` 生成 `dist/azure-zh/`）。发布需要仓库密钥 `AZURE_STATIC_WEB_APPS_API_TOKEN_ZH`（这个 Static Web App 的部署令牌），没有时只生成、不发布。英文站的「China site」这段时间也指向 www.slothwatching.net。slothwatching.cn 的域名解析不要指向 Azure。
 
-开关是 `i18n/en.config.mjs` 里的 `cnMirror`。备案通过、slothwatching.cn 恢复访问后，把它改成 `false` 并合并：「China site」重新指向 www.slothwatching.cn，www.slothwatching.net 上的每个网址都跳转到 www.slothwatching.cn 的对应页面。
+同一段时间里，`scripts/deploy.sh` 部署到 slothwatching.cn 的页面不带导航里的「国际站」链接（部署时去掉，源文件不变）；www.slothwatching.net 上的中文页面保留这个链接，和英文站互相指向。
+
+开关是 `i18n/en.config.mjs` 里的 `cnMirror`。备案通过、slothwatching.cn 恢复访问后，把它改成 `false` 并合并：「China site」重新指向 www.slothwatching.cn，www.slothwatching.net 上的每个网址都跳转到 www.slothwatching.cn 的对应页面，之后再部署的 slothwatching.cn 也会重新带上「国际站」链接。
 
 中文站仍按下面的方式部署，部署脚本只打包根目录的 `.html` 和 `assets/`，不会带上 `i18n/`。注意两个站的发布时机不同：英文站在合并到 `main` 后自动发布，中文站要手动运行部署脚本。
 
