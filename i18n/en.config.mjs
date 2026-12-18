@@ -11,8 +11,8 @@ const SANS = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helveti
 export default {
   // Translations that are deliberately empty (the Chinese brand name next to the logo).
   emptyOk: ['思洛沃奇'],
-  // Chinese that is allowed to stay in the English output: the link back to the Chinese site.
-  allowed: />中文</g,
+  // Chinese that is allowed to stay in the English output (nothing at the moment).
+  allowed: /$^/g,
   patches: [
     {
       name: 'file comment', stage: 'before', files: ['assets/cases.js'],
@@ -32,9 +32,10 @@ export default {
       find: '<link rel="canonical" href="https://www.slothwatching.cn/', replace: '<link rel="canonical" href="https://www.slothwatching.com/',
     },
     {
-      name: 'language link', stage: 'after', match: html,
-      find: /<a class="lang" href="https:\/\/www\.slothwatching\.com\/([^"]*)" lang="en" hreflang="en">English<\/a>/,
-      replace: '<a class="lang" href="https://www.slothwatching.cn/$1" lang="zh-CN" hreflang="zh-CN">中文</a>',
+      // 中文站的「国际站」链接，在英文站上换成指向中文站的「China site」。
+      name: 'language link', stage: 'before', match: html,
+      find: /<a class="lang" href="https:\/\/www\.slothwatching\.com\/([^"]*)" hreflang="en">国际站<\/a>/,
+      replace: '<a class="lang" href="https://www.slothwatching.cn/$1" hreflang="zh-CN">China site</a>',
     },
     {
       name: 'contact email', stage: 'after', files: ['contact.html'],
@@ -74,6 +75,10 @@ h3 { font-size: 24px; line-height: 1.2; }
 .eyebrow, .tile .tag { letter-spacing: 0.01em; }
 .brand span { display: none; }
 .tile li { text-wrap: pretty; }
+@media (max-width: 640px) {
+  .nav ul { gap: 4px 11px; }
+  .nav li a { font-size: 13px; }
+}
 `;
 }
 
