@@ -277,10 +277,10 @@ function mount(){
    <div class="acts"><button class="primary" data-start>开始演示</button>${pillLink('浏览案例','data-browse')}</div>
  </div></header>`)+`<main id="gallery"><div class="lead">
    <div><div class="kicker">AI 自动化应用案例</div><h2>成本可控，效果可量化</h2></div>
-   <div class="switch"><button class="on" data-view="cards">${icon('tile',15)}案例卡片</button><button data-view="compare">${icon('list',16)}成本对比</button></div>
+   <div class="switch"><button data-view="cards" aria-pressed="false">${icon('tile',15)}案例卡片</button><button class="on" data-view="compare" aria-pressed="true">${icon('list',16)}成本对比</button></div>
   </div>
-  <div class="gallery-body" id="cards">${DATA.map(a=>card(a)).join('')}${method()}</div>
-  <div id="compare" hidden>${compare()}</div>
+  <div class="gallery-body" id="cards" hidden>${DATA.map(a=>card(a)).join('')}${method()}</div>
+  <div id="compare">${compare()}</div>
   <footer><div><b>${disclaimer}</b>${basis}</div>${EMBED?'':'<button class="link" data-print>'+icon('print',17)+'打印案例</button>'}</footer>
  </main>`;
  if(!EMBED){light($('#wave'));$('#print').innerHTML=DATA.map(poster).join('');}
