@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线付款 | Slothwatching 思洛沃奇</title>
+<meta name="description" content="思洛沃奇在线付款：微信支付。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.slothwatching.cn/pay.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pay.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo-white.svg" alt="Slothwatching" width="165" height="26"><span>思洛沃奇</span></a>
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="products.html">产品</a></li>
+      <li><a href="cases.html">案例</a></li>
+      <li><a href="about.html">关于我们</a></li>
+      <li><a href="contact.html">联系我们</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="band mist pay-band">
+    <div class="wrap">
+      <div class="pay-head">
+        <div>
+          <p class="eyebrow">在线付款</p>
+          <h1 class="pay-title">微信支付</h1>
+        </div>
+        <ol class="pay-steps" id="pay-steps" aria-label="付款步骤">
+          <li data-step="select">选择项目</li>
+          <li data-step="pay">微信支付</li>
+          <li data-step="done">完成</li>
+        </ol>
+      </div>
+
+      <div id="pay-app" aria-live="polite">
+        <noscript><div class="pay-card pay-pad"><p>在线付款需要浏览器开启 JavaScript。也可以发邮件到 victorwu@slothwatching.cn，我们为你安排对公转账。</p></div></noscript>
+      </div>
+
+      <ul class="pay-notes">
+        <li><b>安全</b><span>付款在微信内完成，本站不经手也不保存你的支付密码和银行卡信息。</span></li>
+        <li><b>发票</b><span>付款后把订单号和开票信息发到 <a href="mailto:victorwu@slothwatching.cn">victorwu@slothwatching.cn</a>，我们开具增值税发票。</span></li>
+        <li><b>对公转账</b><span>金额较大或需要走合同流程的，可以<a href="contact.html">联系我们</a>改用对公转账。</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 思洛沃奇科技（佛山）有限公司</span>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="products.html">产品</a>
+      <a href="cases.html">案例</a>
+      <a href="contact.html">联系我们</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/qrcode.js"></script>
+<script src="assets/pay.js"></script>
+</body>
+</html>

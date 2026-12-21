@@ -17,6 +17,8 @@ const SERIF = "'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, se
 const SANS = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
 
 export default {
+  // 只属于中文站的文件，不会出现在英文站上：在线付款页（微信支付，人民币）。
+  cnOnly: ['pay.html', 'assets/pay.js', 'assets/pay.css', 'assets/qrcode.js'],
   // Translations that are deliberately empty (the Chinese brand name next to the logo).
   emptyOk: ['思洛沃奇'],
   // Chinese that is allowed to stay in the English output (nothing at the moment).

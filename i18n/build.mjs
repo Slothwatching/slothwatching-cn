@@ -120,7 +120,7 @@ function applyPatches(text, file, stage) {
 function sourceFiles() {
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
   const assets = fs.readdirSync(path.join(ROOT, 'assets')).map((f) => 'assets/' + f);
-  return [...pages, ...assets];
+  return [...pages, ...assets].filter((f) => !config.cnOnly?.includes(f));
 }
 
 fs.rmSync(OUT, { recursive: true, force: true });

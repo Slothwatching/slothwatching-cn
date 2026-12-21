@@ -1,0 +1,169 @@
+/* 在线付款页（pay.html）。颜色、字体、圆角沿用 site.css；绿色只用在微信支付的按钮和状态上。 */
+.pay-band { --wx: #07c160; --wx-ink: #06ad56; padding: 56px 0 88px; min-height: calc(100vh - 140px); }
+.pay-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px; margin-bottom: 28px; }
+.pay-head .eyebrow { margin-bottom: 8px; }
+.pay-title { font-size: clamp(32px, 4.6vw, 48px); }
+
+/* 步骤 */
+.pay-steps { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; counter-reset: pstep; font-size: 14px; color: var(--ink-soft); }
+.pay-steps li { counter-increment: pstep; display: flex; align-items: center; gap: 8px; }
+.pay-steps li::before {
+  content: counter(pstep); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--line); color: #fff; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.pay-steps li + li::after { content: ""; order: -1; width: 28px; height: 1px; background: var(--line); margin-right: 4px; }
+.pay-steps li.on { color: var(--ink); font-weight: 600; }
+.pay-steps li.on::before { background: var(--ink); }
+.pay-steps li.past::before { background: var(--wx); content: "✓"; }
+
+/* 卡片 */
+.pay-card { background: var(--paper); border-radius: 22px; }
+.pay-pad { padding: 36px 34px; }
+.pay-h { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; margin-bottom: 20px; }
+.pay-h.center, .pay-amount.center, .pay-next.center { text-align: center; }
+.pay-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+.pay-side { position: sticky; top: 68px; }
+
+.pay-demo-note { font-size: 14px; color: #7a5200; background: #fff6dd; border-radius: 12px; padding: 10px 16px; margin-bottom: 16px; }
+.pay-demo-note b { margin-right: 10px; }
+
+/* 项目 */
+.pay-items { display: grid; gap: 12px; }
+.pay-item {
+  position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: center;
+  padding: 18px 20px 18px 52px; border: 1.5px solid var(--line); border-radius: 16px; cursor: pointer;
+}
+.pay-item:hover { border-color: #a9a9b0; }
+.pay-item.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.pay-item input { position: absolute; left: 20px; top: 21px; width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.pay-item:focus-within { outline: 3px solid var(--accent-night); outline-offset: 2px; }
+.pay-item-name { font-size: 18px; font-weight: 600; }
+.pay-item-desc { grid-column: 1; font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+.pay-item-price { grid-column: 2; grid-row: 1 / span 2; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pay-item-price i, .pay-amount i, .pay-total i { font-style: normal; font-size: 0.62em; margin-right: 2px; font-weight: 600; }
+.pay-item:last-child .pay-item-price { font-size: 14.5px; font-weight: 400; color: var(--ink-soft); }
+
+/* 输入 */
+.pay-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.pay-field { display: block; margin-top: 20px; }
+.pay-field span { display: block; font-size: 14px; color: var(--ink-soft); margin-bottom: 6px; }
+.pay-field input {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 14px;
+}
+.pay-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(10, 108, 219, 0.18); }
+.pay-field input::placeholder { color: #a1a1a6; }
+
+/* 订单明细 */
+.pay-rows { margin: 0; font-size: 15px; }
+.pay-rows div { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; }
+.pay-rows dt { color: var(--ink-soft); flex: none; }
+.pay-rows dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.pay-mono { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.pay-wx { display: inline-flex; align-items: center; gap: 6px; }
+.wx { width: 20px; height: 20px; flex: none; }
+.pay-total { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 18px; }
+.pay-total span { font-size: 15px; color: var(--ink-soft); }
+.pay-total b { font-size: 32px; font-weight: 700; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.pay-error { font-size: 14px; color: #c9302c; margin-top: 12px; }
+.pay-fine { font-size: 13px; color: var(--ink-soft); text-align: center; margin-top: 12px; }
+
+/* 按钮 */
+.pay-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 20px;
+  font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: var(--wx);
+  border: 0; border-radius: 980px; padding: 14px 24px; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.pay-btn:hover { background: var(--wx-ink); }
+.pay-btn:disabled { opacity: 0.6; cursor: default; }
+.pay-btn:focus-visible, .pay-ghost:focus-visible, .pay-link:focus-visible { outline: 3px solid var(--accent-night); outline-offset: 3px; }
+.pay-btn .wx rect { fill: #fff; }
+.pay-btn .wx path { stroke: var(--wx); }
+.pay-btn.small { width: auto; margin-top: 12px; font-size: 15px; padding: 9px 20px; }
+.pay-ghost { font: inherit; font-size: 17px; color: var(--ink); background: none; border: 1.5px solid var(--line); border-radius: 980px; padding: 10.5px 24px; cursor: pointer; }
+.pay-ghost:hover { border-color: #a9a9b0; }
+.pay-link { font: inherit; font-size: 15px; color: var(--accent); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+.pay-link:hover { text-decoration: underline; }
+
+/* 收银台 */
+.pay-checkout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; }
+.pay-sum { padding: 44px 40px; }
+.pay-sum-label { font-size: 15px; color: var(--ink-soft); }
+.pay-amount { font-size: clamp(40px, 5.4vw, 56px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; margin: 4px 0 22px; }
+.pay-sum .pay-rows { border-top: 1px solid var(--line); padding-top: 10px; margin-bottom: 14px; }
+.pay-scan { padding: 44px 40px; border-left: 1px solid var(--mist); background: #fafafc; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pay-scan-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+.pay-qr { position: relative; width: 236px; max-width: 100%; padding: 12px; background: #fff; border-radius: 18px; box-shadow: 0 0 0 1.5px var(--wx), 0 14px 34px rgba(0, 0, 0, 0.08); }
+.pay-qr .qr { display: block; width: 100%; height: auto; }
+.pay-qr.off { box-shadow: 0 0 0 1.5px var(--line); }
+.pay-qr.off .qr { opacity: 0.08; }
+.pay-qr-mask { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pay-qr-mask b { font-size: 17px; }
+.pay-wait { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink-soft); margin-top: 20px; }
+.pay-wait b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.pay-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wx); }
+.pay-how { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; list-style: none; margin: 18px 0 0; padding: 0; counter-reset: how; font-size: 14px; color: var(--ink-soft); }
+.pay-how li { counter-increment: how; }
+.pay-how li::before { content: counter(how) "  "; font-weight: 600; color: var(--wx-ink); white-space: pre; }
+.pay-scan-tip { font-size: 13px; color: var(--ink-soft); margin-top: 14px; max-width: 24em; }
+.pay-scan .pay-btn { max-width: 320px; margin-top: 8px; }
+.pay-scan .pay-link { margin-top: 10px; }
+
+/* 结果 */
+.pay-result { max-width: 560px; margin: 0 auto; padding-top: 48px; padding-bottom: 44px; }
+.pay-ok { width: 64px; height: 64px; margin: 0 auto 18px; }
+.pay-ok svg { display: block; width: 100%; height: 100%; }
+.pay-result .pay-h { font-size: 26px; margin-bottom: 6px; }
+.pay-rows.receipt { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px 0; }
+.pay-next { font-size: 15px; color: var(--ink-soft); margin-top: 20px; }
+.pay-result-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin-top: 26px; }
+.pay-result-actions .pay-btn { width: auto; margin-top: 0; }
+
+/* 页面底部的说明 */
+.pay-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; list-style: none; margin: 34px 0 0; padding: 0 6px; font-size: 14px; color: var(--ink-soft); }
+.pay-notes b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+
+/* 演示控制条 */
+.pay-demo-bar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+  max-width: calc(100vw - 24px); padding: 8px 10px; border-radius: 22px; font-size: 13px;
+  background: rgba(29, 29, 31, 0.92); color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.pay-demo-bar .lab { color: #ffd66b; font-weight: 600; padding: 0 8px 0 6px; }
+.pay-demo-bar .sep { width: 1px; height: 18px; background: #55555a; margin: 0 4px; }
+.pay-demo-bar button { font: inherit; color: #d0d0d5; background: #3a3a3d; border: 0; border-radius: 980px; padding: 6px 13px; cursor: pointer; }
+.pay-demo-bar button:hover { color: #fff; background: #4a4a4e; }
+.pay-demo-bar button.on { background: #fff; color: var(--ink); }
+.pay-toast {
+  position: fixed; left: 50%; top: 76px; transform: translate(-50%, -12px); z-index: 30; opacity: 0; pointer-events: none;
+  background: rgba(29, 29, 31, 0.94); color: #fff; font-size: 14px; padding: 10px 18px; border-radius: 980px; max-width: calc(100vw - 32px);
+}
+.pay-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 860px) {
+  .pay-grid { grid-template-columns: 1fr; }
+  .pay-side { position: static; }
+  .pay-checkout { grid-template-columns: 1fr; }
+  .pay-scan { border-left: 0; border-top: 1px solid var(--mist); order: -1; }
+  .pay-amount { margin-bottom: 16px; }
+  .pay-notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .pay-band { padding: 36px 0 110px; }
+  .pay-pad, .pay-sum, .pay-scan { padding: 28px 22px; }
+  .pay-fields { grid-template-columns: 1fr; }
+  .pay-item { grid-template-columns: 1fr; padding: 16px 16px 16px 46px; }
+  .pay-item input { left: 16px; top: 19px; }
+  .pay-item-price { grid-column: 1; grid-row: auto; margin-top: 6px; }
+  .pay-steps { font-size: 13px; }
+  .pay-demo-bar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap; bottom: 10px; }
+  .pay-demo-bar button { flex: none; }
+  .pay-steps li + li::after { width: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pay-btn, .pay-item, .pay-toast { transition: background 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s; }
+  .pay-dot { animation: pay-pulse 1.4s ease-in-out infinite; }
+  @keyframes pay-pulse { 50% { opacity: 0.25; } }
+}

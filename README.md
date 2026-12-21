@@ -12,8 +12,10 @@ products.html    产品
 cases.html       案例（七个可交互的脱敏客户案例和成本测算）
 about.html       关于我们
 contact.html     联系我们
+pay.html         在线付款（微信支付，目前是演示）
 assets/
   site.css       全站样式
+  pay.css / pay.js / qrcode.js  在线付款页（见下文）
   cases.js       案例页的卡片、交互演示和成本测算（样式用 Shadow DOM 隔离，纯本地运行）
   logo-white.svg 导航栏 logo
   acetoon-*.jpg  案例页里 ACETOON 三个版本的页面截图
@@ -56,6 +58,14 @@ slothwatching.cn 首次备案审核期间不能通过域名访问。这段时间
 中文站仍按下面的方式部署，部署脚本只打包根目录的 `.html` 和 `assets/`，不会带上 `i18n/`。注意两个站的发布时机不同：英文站在合并到 `main` 后自动发布，中文站要手动运行部署脚本。
 
 两个站的导航里互相有链接（中文站写「国际站」，英文站写「China site」），每个页面也带有 `canonical` 和 `hreflang` 标记。新增页面时照着现有页面的 `<head>` 和导航写即可。
+
+## 在线付款页（pay.html，演示）
+
+`pay.html` 是微信支付的付款页：选择项目 → 微信支付（电脑上扫码，手机浏览器里跳转微信，微信里直接调起收银台）→ 完成。它只属于中文站，不生成英文版（`i18n/en.config.mjs` 的 `cnOnly`），导航里没有入口，也带了 `noindex`。
+
+现在是演示模式：`assets/pay.js` 里的 `PAY_API` 为空，页面不联网、不会扣款，项目和价格是示例，底部有一条演示控制条可以切换三种场景、模拟付款成功和超时。真正收款需要一个后端（例如腾讯云函数）来保管商户密钥、向微信支付下单、接收支付结果通知，接口约定写在 `assets/pay.js` 开头。商户号、APIv3 密钥和证书只能放在后端，不要提交到本仓库。
+
+`assets/qrcode.js` 是 Kazuhiko Arase 的 qrcode-generator 2.0.4（MIT 许可），用来在浏览器里画二维码。
 
 ## 本地预览
 
