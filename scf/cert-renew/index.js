@@ -159,8 +159,9 @@ async function install(chain, key) {
     CertificatePublicKey: chain, CertificatePrivateKey: key, CertificateType: 'SVR', Alias: `${DOMAIN} 自动续期`,
   });
   const current = await tencent('scf', '2018-04-16', 'GetCustomDomain', { Domain: DOMAIN }, REGION);
+  // 不传路由配置：没传的项保持不变，传了还要多给一个读取函数的权限。
   await tencent('scf', '2018-04-16', 'UpdateCustomDomain', {
-    Domain: DOMAIN, Protocol: current.Protocol, EndpointsConfig: current.EndpointsConfig, CertConfig: { CertificateId },
+    Domain: DOMAIN, Protocol: current.Protocol, CertConfig: { CertificateId },
   }, REGION);
   return CertificateId;
 }

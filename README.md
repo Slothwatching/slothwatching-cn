@@ -72,7 +72,7 @@ scripts/deploy-scf.sh deploy           # 发布 HEAD（也可以指定提交或�
 scripts/deploy-scf.sh verify           # 只核对
 ```
 
-- HTTPS 用腾讯云的免费证书，有效期 90 天，不会自动续。到期前要重新申请，并在云函数的自定义域名里换上新证书。
+- HTTPS 证书自动续期：定时函数 `slothwatching-cert-renew`（`scf/cert-renew/`）每天检查线上证书，剩余不到 30 天时向 Let's Encrypt 申请新证书并换上。它的运行角色只能上传证书、查看和更换云函数域名的证书；Let's Encrypt 账户私钥只存在函数的环境变量里。改了它的代码后运行 `scripts/deploy-scf.sh cert-renew`。在云函数控制台用 `{"staging": true}` 运行可以试走一遍申请，不会换证书。
 - 函数的预留并发限制了同时处理的请求数，避免恶意访问带来过高的费用；国内流量按量计费。
 
 ### 备用服务器
