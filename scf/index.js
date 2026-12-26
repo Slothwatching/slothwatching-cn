@@ -42,6 +42,10 @@ function handle(req, res) {
     res.writeHead(status, { 'X-Content-Type-Options': 'nosniff', ...headers, ...(body && { 'Content-Length': body.length }) });
     res.end(req.method === 'HEAD' ? undefined : body);
   };
+  // 备用服务器上的 Let's Encrypt 证书同时包含 www，自动续期时的验证文件在那台服务器上。
+  if (req.url.startsWith('/.well-known/acme-challenge/')) {
+    return send(302, { Location: 'https://slothwatching.cn' + req.url, 'Cache-Control': 'no-store' });
+  }
   // 网关用这个请求头说明访问者用的是 http 还是 https。
   if (req.headers['x-scf-request-proto'] === 'http' && req.url.startsWith('/')) {
     return send(301, { Location: 'https://www.slothwatching.cn' + req.url, 'Cache-Control': 'max-age=3600' });

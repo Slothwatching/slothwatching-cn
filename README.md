@@ -77,7 +77,7 @@ scripts/deploy-scf.sh verify           # 只核对
 
 ### 备用服务器
 
-不带 www 的 slothwatching.cn 指向新加坡的一台服务器，它把访问者跳转到 www，同时放着一份备用的页面。
+不带 www 的 slothwatching.cn 指向新加坡的一台服务器，它把访问者跳转到 www，同时放着一份备用的页面。它的 Let's Encrypt 证书由 certbot 用 webroot 方式自动续期；www 的验证请求由云函数转回这台服务器。
 
 服务器上是 Nginx 直接提供静态文件，文件覆盖后立即生效，不需要重启服务。
 
