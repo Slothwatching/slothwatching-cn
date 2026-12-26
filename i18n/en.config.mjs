@@ -3,13 +3,6 @@
 // in one of these places, the patch needs a look too.
 const html = /\.html$/;
 
-// slothwatching.cn 的备案已通过（2026-12-26），平时保持 false：英文站的「China site」指向
-// www.slothwatching.cn，www.slothwatching.net 上的网址都跳转过去。
-// 如果 slothwatching.cn 以后又要暂停访问，改成 true 并合并到 main：中文页面会原样发布在
-// www.slothwatching.net（Azure 上另一个免费的 Static Web App），「China site」也指向那里。
-export const cnMirror = false;
-const CN_SITE = cnMirror ? 'https://www.slothwatching.net/' : 'https://www.slothwatching.cn/';
-
 // Typography of the English site: a serif close to the logo's wordmark for headings and a
 // soft sans for text. The fonts are in i18n/en-assets/ and are served from the site itself.
 const SERIF = "'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif";
@@ -42,7 +35,7 @@ export default {
       // 中文站的「国际站」链接，在英文站上换成指向中文站的「China site」。
       name: 'language link', stage: 'before', match: html,
       find: /<a class="lang" href="https:\/\/www\.slothwatching\.com\/([^"]*)" hreflang="en">国际站<\/a>/,
-      replace: `<a class="lang" href="${CN_SITE}$1" hreflang="zh-CN">China site</a>`,
+      replace: `<a class="lang" href="https://www.slothwatching.cn/$1" hreflang="zh-CN">China site</a>`,
     },
     {
       // 备案号只属于 slothwatching.cn，英文站页脚不显示。号码不完整时这里匹配不上，生成会失败。

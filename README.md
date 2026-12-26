@@ -32,7 +32,6 @@ i18n/
   en.config.mjs    英文站和中文站不同的地方（邮箱、语言链接、英文排版样式等）
   en-assets/       英文站专用的文件：英文界面截图（替换 assets/ 里的同名文件）和自托管的英文字体
   azure/           只在英文站（Azure）上用的文件
-  azure-zh/        只在 www.slothwatching.net 上用的文件（cnMirror 为 true 时）
 ```
 
 ```sh
@@ -45,15 +44,11 @@ node i18n/build.mjs --check    # 生成，并且在翻译表有多余条目时�
 
 发布：英文站托管在 Azure Static Web Apps。每次 `main` 分支有新提交，GitHub Actions（`.github/workflows/english-site.yml`）会运行 `scripts/assemble-en.sh` 生成 `dist/azure/` 并发布，也可以在 Actions 页面手动触发。发布需要仓库密钥 `AZURE_STATIC_WEB_APPS_API_TOKEN`（Azure 门户里该 Static Web App 的「管理部署令牌」），没有这个密钥时只生成、不发布。`i18n/azure/` 里是 Azure 专用的文件：旧网址跳转和安全响应头（`staticwebapp.config.json`）、404 页面、robots.txt。
 
-### 备案与 www.slothwatching.net
+### 备案
 
-slothwatching.cn 的 ICP 备案已于 2026-12-26 通过。每个页面的页脚都要显示网站备案号，并链接到 <https://beian.miit.gov.cn/>；英文站生成时会自动去掉这一项。
+slothwatching.cn 的 ICP 备案已于 2026-12-26 通过。每个页面的页脚都要显示网站备案号，并链接到 <https://beian.miit.gov.cn/>；英文站生成时会自动去掉这一项。备案要求 www.slothwatching.cn 一直指向腾讯云国内的服务，不要改到 Azure 或境外服务器。
 
-备案审核期间曾由 <https://www.slothwatching.net>（Azure 上另一个免费的 Static Web App）顶替中文站。现在它的每个网址都跳转到 www.slothwatching.cn 的对应页面。它和英文站在同一次 GitHub Actions 运行里发布（`scripts/assemble-en.sh` 生成 `dist/azure-zh/`，需要仓库密钥 `AZURE_STATIC_WEB_APPS_API_TOKEN_ZH`）。
-
-开关是 `i18n/en.config.mjs` 里的 `cnMirror`。如果 slothwatching.cn 以后又要暂停访问，把它改成 `true` 并合并：www.slothwatching.net 会重新承载中文页面，英文站的「China site」也指向那里，`scripts/deploy.sh` 部署的中文页面会去掉「国际站」链接。
-
-中文站仍按下面的方式部署，部署脚本只打包根目录的 `.html` 和 `assets/`，不会带上 `i18n/`。注意两个站的发布时机不同：英文站在合并到 `main` 后自动发布，中文站要手动运行部署脚本。
+中文站按下面的方式部署，部署脚本只打包根目录的 `.html` 和 `assets/`，不会带上 `i18n/`。注意两个站的发布时机不同：英文站在合并到 `main` 后自动发布，中文站要手动运行部署脚本。
 
 两个站的导航里互相有链接（中文站写「国际站」，英文站写「China site」），每个页面也带有 `canonical` 和 `hreflang` 标记。新增页面时照着现有页面的 `<head>` 和导航写即可。
 
@@ -67,7 +62,24 @@ python3 -m http.server 8000
 
 ## 部署
 
-线上是 Nginx 直接提供静态文件，文件覆盖后立即生效，不需要重启服务。
+www.slothwatching.cn 由腾讯云的云函数提供（SCF，广州，Web 函数 `slothwatching-cn`），程序在 `scf/`，站点文件和它打在同一个包里。更新网站：
+
+```sh
+pip install tccli
+export TENCENTCLOUD_SECRET_ID=...      # 腾讯云 API 密钥，不要写进仓库
+export TENCENTCLOUD_SECRET_KEY=...
+scripts/deploy-scf.sh deploy           # 发布 HEAD（也可以指定提交或分支），再核对线上内容
+scripts/deploy-scf.sh verify           # 只核对
+```
+
+- HTTPS 用腾讯云的免费证书，有效期 90 天，不会自动续。到期前要重新申请，并在云函数的自定义域名里换上新证书。
+- 函数的预留并发限制了同时处理的请求数，避免恶意访问带来过高的费用；国内流量按量计费。
+
+### 备用服务器
+
+不带 www 的 slothwatching.cn 指向新加坡的一台服务器，它把访问者跳转到 www，同时放着一份备用的页面。
+
+服务器上是 Nginx 直接提供静态文件，文件覆盖后立即生效，不需要重启服务。
 
 部署不走 SSH，而是用腾讯云自动化助手（TAT）远程执行，由 `scripts/deploy.sh` 完成：把某个提交里的站点文件（所有 `.html` 加 `assets/`）打成 zip，分片传到服务器，解压到站点根目录并设好权限，然后在服务器上和本机各检查一遍。
 
