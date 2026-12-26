@@ -1,11 +1,10 @@
 'use strict';
 // 腾讯云云函数（SCF，Web 函数，Node.js）：用函数 URL + 自定义域名提供 www.slothwatching.cn。
-// 不用事件函数，是因为事件函数的函数 URL 不会解码 base64，图片和压缩内容发不出去。
+// 不用事件函数，是因为事件函数的函数 URL 不会解码 base64，图片发不出去。
 // 站点文件由 scripts/build-scf.sh 放在同一个包的 site/ 里，冷启动时读进内存。
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const zlib = require('zlib');
 const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, 'site');
@@ -17,7 +16,6 @@ const TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
 };
-const TEXT = new Set(['.html', '.css', '.js', '.svg']);
 
 const files = new Map();
 (function load(dir, prefix) {
@@ -29,7 +27,6 @@ const files = new Map();
     const raw = fs.readFileSync(full);
     files.set(prefix + entry.name, {
       raw,
-      gzip: TEXT.has(ext) ? zlib.gzipSync(raw, { level: 9 }) : null,
       type: TYPES[ext],
       etag: `"${crypto.createHash('sha256').update(raw).digest('hex').slice(0, 20)}"`,
       // 文件名不带版本号，所以只短时间缓存，之后用 ETag 确认是否有更新。
@@ -45,6 +42,10 @@ function handle(req, res) {
     res.writeHead(status, { 'X-Content-Type-Options': 'nosniff', ...headers, ...(body && { 'Content-Length': body.length }) });
     res.end(req.method === 'HEAD' ? undefined : body);
   };
+  // 网关用这个请求头说明访问者用的是 http 还是 https。
+  if (req.headers['x-scf-request-proto'] === 'http' && req.url.startsWith('/')) {
+    return send(301, { Location: 'https://www.slothwatching.cn' + req.url, 'Cache-Control': 'max-age=3600' });
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, { Allow: 'GET, HEAD' });
 
   let name;
@@ -54,12 +55,9 @@ function handle(req, res) {
   if (!file) return send(404, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-cache' }, NOT_FOUND);
 
   const headers = { 'Content-Type': file.type, 'Cache-Control': file.cache, ETag: file.etag };
-  if (file.gzip) headers.Vary = 'Accept-Encoding';
   const known = String(req.headers['if-none-match'] || '').split(',').map((t) => t.trim().replace(/^W\//, ''));
   if (known.includes(file.etag)) return send(304, headers);
-  const gzip = file.gzip && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
-  if (gzip) headers['Content-Encoding'] = 'gzip';
-  return send(200, headers, gzip ? file.gzip : file.raw);
+  return send(200, headers, file.raw); // 不压缩：网关会把请求里的 Accept-Encoding 改成 identity
 }
 
 http.createServer(handle).listen(9000, '0.0.0.0'); // Web 函数固定监听 9000 端口

@@ -40,7 +40,7 @@ PY
 
 check_one() {
   local got
-  got="$(curl -fsS --compressed -m 30 --retry 2 "$URL/$1?v=$RANDOM" | sha256sum | cut -d' ' -f1)" || got=""
+  got="$(curl -fsS --compressed -m 30 --retry 5 --retry-all-errors "$URL/$1?v=$RANDOM" | sha256sum | cut -d' ' -f1)" || got=""
   if [ "$got" = "$(git show "$2:$1" | sha256sum | cut -d' ' -f1)" ]; then echo "一致    $1"
   else echo "不一致  $1"; return 1; fi
 }
