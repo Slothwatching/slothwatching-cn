@@ -3,12 +3,11 @@
 // in one of these places, the patch needs a look too.
 const html = /\.html$/;
 
-// 备案期间的开关。首次备案审核期间 slothwatching.cn 不能通过域名访问，所以这段时间
-// 中文页面原样发布在 www.slothwatching.net（Azure 上另一个免费的 Static Web App），
-// 英文站的「China site」也指向那里。
-// 备案通过、slothwatching.cn 恢复访问后，把它改成 false 并合并到 main：
-// 「China site」重新指向 www.slothwatching.cn，www.slothwatching.net 上的网址也会跳转过去。
-export const cnMirror = true;
+// slothwatching.cn 的备案已通过（2026-12-26），平时保持 false：英文站的「China site」指向
+// www.slothwatching.cn，www.slothwatching.net 上的网址都跳转过去。
+// 如果 slothwatching.cn 以后又要暂停访问，改成 true 并合并到 main：中文页面会原样发布在
+// www.slothwatching.net（Azure 上另一个免费的 Static Web App），「China site」也指向那里。
+export const cnMirror = false;
 const CN_SITE = cnMirror ? 'https://www.slothwatching.net/' : 'https://www.slothwatching.cn/';
 
 // Typography of the English site: a serif close to the logo's wordmark for headings and a
@@ -44,6 +43,11 @@ export default {
       name: 'language link', stage: 'before', match: html,
       find: /<a class="lang" href="https:\/\/www\.slothwatching\.com\/([^"]*)" hreflang="en">国际站<\/a>/,
       replace: `<a class="lang" href="${CN_SITE}$1" hreflang="zh-CN">China site</a>`,
+    },
+    {
+      // 备案号只属于 slothwatching.cn，英文站页脚不显示。号码不完整时这里匹配不上，生成会失败。
+      name: 'ICP number', stage: 'before', match: html,
+      find: / <a class="icp"[^>]*>粤ICP备2026132081号-\d+<\/a>/, replace: '',
     },
     {
       name: 'contact email', stage: 'after', files: ['contact.html'],
