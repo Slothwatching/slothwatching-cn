@@ -37,14 +37,28 @@ const files = new Map();
 
 const NOT_FOUND = Buffer.from('<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>页面不存在</title><p>页面不存在。<a href="/">返回首页</a></p></html>');
 
+// 申请 Let's Encrypt 证书时的域名验证（HTTP-01）。有两处会申请包含 www 的证书：
+// - 备用服务器上的 certbot：验证文件在那台服务器上，先去那里取；
+// - 自动续期函数 scf/cert-renew/：答案就是 token 加上它的账户指纹，直接算出来。
+const ACME_THUMBPRINT = 'JwFNWpiFAyZPmRe1XHSAjuwrS4awxZtA2jbXgfpnOTE'; // 公开信息，不是密钥
+async function acmeAnswer(token) {
+  try {
+    const res = await fetch(`https://slothwatching.cn/.well-known/acme-challenge/${token}`, { signal: AbortSignal.timeout(4000) });
+    const text = (await res.text()).trim();
+    if (res.ok && text.startsWith(`${token}.`)) return text;
+  } catch (e) { /* 备用服务器连不上时，按自动续期处理 */ }
+  return `${token}.${ACME_THUMBPRINT}`;
+}
+
 function handle(req, res) {
   const send = (status, headers, body) => {
     res.writeHead(status, { 'X-Content-Type-Options': 'nosniff', ...headers, ...(body && { 'Content-Length': body.length }) });
     res.end(req.method === 'HEAD' ? undefined : body);
   };
-  // 备用服务器上的 Let's Encrypt 证书同时包含 www，自动续期时的验证文件在那台服务器上。
-  if (req.url.startsWith('/.well-known/acme-challenge/')) {
-    return send(302, { Location: 'https://slothwatching.cn' + req.url, 'Cache-Control': 'no-store' });
+  const token = (req.url.match(/^\/\.well-known\/acme-challenge\/([\w-]+)$/) || [])[1];
+  if (token) {
+    acmeAnswer(token).then((answer) => send(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }, Buffer.from(answer)));
+    return undefined;
   }
   // 网关用这个请求头说明访问者用的是 http 还是 https。
   if (req.headers['x-scf-request-proto'] === 'http' && req.url.startsWith('/')) {
