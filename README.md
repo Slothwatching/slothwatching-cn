@@ -16,8 +16,8 @@ assets/
   site.css       全站样式
   cases.js       案例页的卡片、交互演示和成本测算（样式用 Shadow DOM 隔离，纯本地运行）
   logo-white.svg 导航栏 logo
-  acetoon-*.jpg  案例页里 ACETOON 三个版本的页面截图
-  zhangqiu-*.jpg / shop-*.jpg  案例页里涨球Go 和商铺小程序的截图（已模糊个人信息）
+  acetoon-*.webp 案例页里 ACETOON 三个版本的页面截图
+  zhangqiu-*.webp / shop-*.webp  案例页里涨球Go 和商铺小程序的截图（已模糊个人信息）
   favicon.svg / favicon-32.png / apple-touch-icon.png
 ```
 
@@ -73,6 +73,7 @@ scripts/deploy-scf.sh verify           # 只核对
 ```
 
 - HTTPS 证书自动续期：定时函数 `slothwatching-cert-renew`（`scf/cert-renew/`）每天检查线上证书，剩余不到 30 天时向 Let's Encrypt 申请新证书并换上。它的运行角色只能上传证书、查看和更换云函数域名的证书；Let's Encrypt 账户私钥只存在函数的环境变量里。改了它的代码后运行 `scripts/deploy-scf.sh cert-renew`。在云函数控制台用 `{"staging": true}` 运行可以试走一遍申请，不会换证书。
+- `robots.txt`、`sitemap.xml`、`favicon.ico` 和 404 页面由 `scf/index.js` 生成，新增页面会自动进 sitemap；样式、脚本和 SVG 由它压缩后发出（用 curl 查看时要加 `--compressed`）。
 - 函数的预留并发限制了同时处理的请求数，避免恶意访问带来过高的费用；国内流量按量计费。
 
 ### 备用服务器

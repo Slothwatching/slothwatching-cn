@@ -32,6 +32,10 @@ export default {
       find: '<link rel="canonical" href="https://www.slothwatching.cn/', replace: '<link rel="canonical" href="https://www.slothwatching.com/',
     },
     {
+      name: 'share card address', stage: 'after', match: html,
+      find: /(<meta property="og:(?:url|image)" content="https:\/\/www\.slothwatching)\.cn\//g, replace: '$1.com/',
+    },
+    {
       // 中文站的「国际站」链接，在英文站上换成指向中文站的「China site」。
       name: 'language link', stage: 'before', match: html,
       find: /<a class="lang" href="https:\/\/www\.slothwatching\.com\/([^"]*)" hreflang="en">国际站<\/a>/,
@@ -52,7 +56,7 @@ export default {
     },
     {
       name: 'ACETOON screenshot size', stage: 'after', files: ['cases.html'],
-      find: /(<img src="assets\/acetoon-[a-z]+\.jpg" alt="[^"]*") width="622" height="1170"/g, replace: '$1 width="520" height="879"',
+      find: /(<img src="assets\/acetoon-[a-z]+\.webp" alt="[^"]*") width="622" height="1170"/g, replace: '$1 width="520" height="879"',
     },
     {
       name: 'demo typography', stage: 'after', files: ['assets/cases.js'],
@@ -81,7 +85,7 @@ h3 { font-size: 24px; line-height: 1.2; }
 .brand span { display: none; }
 .tile li { text-wrap: pretty; }
 @media (max-width: 640px) {
-  .nav ul { gap: 4px 11px; }
+  .nav ul { gap: 0 11px; }
   .nav li a { font-size: 13px; }
 }
 `;
