@@ -43,6 +43,11 @@ export default {
       find: / <a class="icp"[^>]*>粤ICP备2026132081号-\d+<\/a>/, replace: '',
     },
     {
+      // 公安备案号同样只属于 slothwatching.cn。
+      name: 'public security number', stage: 'before', match: html,
+      find: / <a class="gongan"[^>]*>.*?粤公网安备44060402003651号<\/a>/, replace: '',
+    },
+    {
       name: 'contact email', stage: 'after', files: ['contact.html'],
       find: /victorwu@slothwatching\.cn/g, replace: 'victorwu@slothwatching.com',
     },
