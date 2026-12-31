@@ -153,7 +153,8 @@ a.tile.shot:hover { text-decoration: none; filter: brightness(1.12); }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .foot a { color: var(--ink-soft); }
-.foot .icp { white-space: nowrap; }
+.foot .icp, .foot .gongan { white-space: nowrap; }
+.foot .gongan img { display: inline-block; vertical-align: -3px; margin-right: 4px; }
 
 @media (max-width: 860px) {
   .grid.four { grid-template-columns: repeat(2, 1fr); }
