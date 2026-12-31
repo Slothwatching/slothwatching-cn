@@ -46,7 +46,7 @@ node i18n/build.mjs --check    # 生成，并且在翻译表有多余条目时�
 
 ### 备案
 
-slothwatching.cn 的 ICP 备案已于 2026-12-26 通过。每个页面的页脚都要显示网站备案号，并链接到 <https://beian.miit.gov.cn/>；英文站生成时会自动去掉这一项。公安备案已于 2026-12-31 通过，页脚同样要显示公安备案号「粤公网安备44060402003651号」，并链接到 <https://beian.mps.gov.cn/#/query/webSearch?code=44060402003651>，英文站也会自动去掉。ICP 备案要求 www.slothwatching.cn 一直指向腾讯云国内的服务，不要改到 Azure 或境外服务器。
+slothwatching.cn 的 ICP 备案已于 2026-12-26 通过。每个页面的页脚都要显示网站备案号，并链接到 <https://beian.miit.gov.cn/>；英文站生成时会自动去掉这一项。公安备案已于 2026-12-31 通过，页脚同样要显示警徽图标（`assets/gongan.png`，来自公安备案平台）和公安备案号「粤公网安备44060402003651号」，并链接到 <https://beian.mps.gov.cn/#/query/webSearch?code=44060402003651>，英文站也会自动去掉。ICP 备案要求 www.slothwatching.cn 一直指向腾讯云国内的服务，不要改到 Azure 或境外服务器。
 
 中文站按下面的方式部署，部署脚本只打包根目录的 `.html` 和 `assets/`，不会带上 `i18n/`。注意两个站的发布时机不同：英文站在合并到 `main` 后自动发布，中文站要手动运行部署脚本。
 
